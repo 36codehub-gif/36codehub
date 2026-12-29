@@ -88,3 +88,57 @@
     }
   }
 })();
+// Swipeable Team / Founder Slider
+(function () {
+  const slider = document.getElementById("team-slider");
+  const prevBtn = document.getElementById("team-prev");
+  const nextBtn = document.getElementById("team-next");
+  const dotsWrap = document.getElementById("team-dots");
+  if (!slider || !dotsWrap) return;
+
+  const slides = Array.from(slider.querySelectorAll(".team-slide"));
+  if (!slides.length) return;
+
+  let current = 0;
+
+  // Create Dots
+  slides.forEach((_, idx) => {
+    const dot = document.createElement("button");
+    dot.className = "team-dot" + (idx === 0 ? " active" : "");
+    dot.setAttribute("aria-label", `Go to team member ${idx + 1}`);
+    dot.addEventListener("click", () => goToSlide(idx));
+    dotsWrap.appendChild(dot);
+  });
+
+  const dots = Array.from(dotsWrap.querySelectorAll(".team-dot"));
+
+  function updateDots(index) {
+    current = index;
+    dots.forEach((d, i) => d.classList.toggle("active", i === index));
+  }
+
+  function goToSlide(index) {
+    const wrapped = (index + slides.length) % slides.length;
+    const target = slides[wrapped];
+    slider.scrollTo({ left: target.offsetLeft - slider.offsetLeft, behavior: "smooth" });
+    updateDots(wrapped);
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(current + 1));
+
+  // Sync dots while swiping
+  let scrollTimer;
+  slider.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const slideWidth = slides[0].offsetWidth;
+      if (slideWidth > 0) {
+        const idx = Math.round(slider.scrollLeft / slideWidth);
+        updateDots(Math.min(Math.max(idx, 0), slides.length - 1));
+      }
+    }, 60);
+  }, { passive: true });
+})();
+
+
