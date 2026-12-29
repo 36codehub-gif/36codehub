@@ -1,0 +1,9 @@
+{
+  "name": "36CODEHUB — Software Development & IT Solutions",
+  "short_name": "36CODEHUB",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#00D4FF",
+  "description": "Innovate. Develop. Transform. Web development, custom software, automation, and SEO solutions."
+}
