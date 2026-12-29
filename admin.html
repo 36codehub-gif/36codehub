@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | 36CODEHUB</title>
+  <title>Full CMS Admin Panel | 36CODEHUB</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,185 +11,273 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    .admin-wrap { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .admin-wrap { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
     .admin-sidebar {
       background: #040c18; border-right: 1px solid var(--glass-border);
-      padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.4rem;
+      padding: 1.25rem 0.9rem; display: flex; flex-direction: column; gap: 0.3rem;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
     }
     .admin-nav-btn {
       width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
-      color: var(--light-grey); padding: 0.72rem 0.9rem; border-radius: 10px;
-      cursor: pointer; font-size: 0.92rem; display: flex; align-items: center; gap: 0.65rem;
+      color: var(--light-grey); padding: 0.65rem 0.85rem; border-radius: 10px;
+      cursor: pointer; font-size: 0.88rem; display: flex; align-items: center; gap: 0.6rem;
       transition: var(--transition);
     }
     .admin-nav-btn:hover, .admin-nav-btn.active {
       background: var(--accent-dim); border-color: var(--glass-border); color: var(--accent);
     }
-    .admin-main { padding: 2rem; overflow-x: auto; }
-    .admin-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+    .admin-main { padding: 1.75rem; overflow-x: auto; }
+    .admin-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
     .admin-panel { display: none; }
     .admin-panel.active { display: block; }
-    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem; }
-    .admin-stat { padding: 1.2rem; }
-    .admin-stat h3 { font-size: 1.9rem; color: var(--accent); }
-    .admin-stat p { font-size: 0.85rem; color: var(--text-muted); }
-    .admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
-    .admin-table th, .admin-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .admin-stat { padding: 1.1rem; }
+    .admin-stat h3 { font-size: 1.75rem; color: var(--accent); }
+    .admin-stat p { font-size: 0.82rem; color: var(--text-muted); }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.86rem; }
+    .admin-table th, .admin-table td { padding: 0.65rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
     .admin-table th { color: var(--accent); font-weight: 600; }
+    .admin-thumb { width: 48px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid var(--glass-border); }
     .status-pill {
-      padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
       background: var(--accent-dim); color: var(--accent); border: 1px solid var(--glass-border);
     }
-    .admin-actions { display: flex; gap: 0.45rem; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .btn-danger { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .btn-danger:hover { background: rgba(239, 68, 68, 0.3); }
-    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-bottom: 0.9rem; }
+    .admin-main input, .admin-main select, .admin-main textarea {
+      width: 100%; padding: 0.62rem 0.8rem; border-radius: 9px;
+      border: 1px solid var(--glass-border); background: rgba(7,20,38,0.88);
+      color: var(--white); font-family: inherit; font-size: 0.88rem;
+    }
+    .admin-main label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.28rem; }
     .login-gate { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
     .login-box { width: min(420px, 100%); text-align: center; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+      background: var(--accent); color: var(--primary); font-weight: 700;
+      padding: 0.65rem 1.2rem; border-radius: 999px; font-size: 0.86rem;
+      display: none; box-shadow: 0 10px 26px rgba(0,212,255,0.35);
+    }
+    .toast.show { display: block; }
     @media (max-width: 860px) {
       .admin-wrap { grid-template-columns: 1fr; }
-      .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--glass-border); }
-      .admin-stats { grid-template-columns: repeat(2, 1fr); }
+      .admin-sidebar { position: relative; height: auto; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--glass-border); }
     }
   </style>
 </head>
 <body>
-  <!-- Client-side Demo Gate -->
+  <div id="toast" class="toast">Saved!</div>
+
+  <!-- Demo Login Gate -->
   <div id="login-gate" class="login-gate">
     <form id="login-form" class="glass-card login-box">
       <div class="brand" style="margin-bottom: 0.75rem;"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></div>
-      <h2>Admin Workspace</h2>
+      <h2>Full Website CMS</h2>
       <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0 1.25rem;">
-        Static browser demo (data stored in <code>localStorage</code>). Default PIN: <code>3600</code>
+        Static browser workspace (saved in <code>localStorage</code>).<br/>Default PIN: <code>3600</code>
       </p>
       <div class="form-group">
         <input type="password" id="admin-pin" placeholder="Enter Admin PIN" required />
       </div>
-      <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-lock-open"></i> Open Dashboard</button>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-lock-open"></i> Unlock CMS</button>
       <div id="login-err" class="status-err" style="margin-top: 0.6rem; font-size: 0.85rem;"></div>
       <a href="index.html" class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;">&larr; Back to Website</a>
     </form>
   </div>
 
-  <!-- Admin Dashboard -->
+  <!-- CMS Dashboard -->
   <div id="admin-app" class="admin-wrap" style="display: none;">
     <aside class="admin-sidebar">
-      <a href="index.html" class="brand" style="margin: 0 0 1.2rem 0.5rem;"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+      <a href="index.html" class="brand" style="margin: 0 0 1rem 0.45rem;"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
       <button class="admin-nav-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
-      <button class="admin-nav-btn" data-tab="inquiries"><i class="fa-solid fa-inbox"></i> Inquiries</button>
+      <button class="admin-nav-btn" data-tab="site"><i class="fa-solid fa-sliders"></i> Site &amp; Hero</button>
+      <button class="admin-nav-btn" data-tab="services"><i class="fa-solid fa-cubes"></i> Services</button>
+      <button class="admin-nav-btn" data-tab="products"><i class="fa-solid fa-box-open"></i> Products</button>
       <button class="admin-nav-btn" data-tab="projects"><i class="fa-solid fa-layer-group"></i> Projects</button>
+      <button class="admin-nav-btn" data-tab="team"><i class="fa-solid fa-users"></i> Team (7+)</button>
       <button class="admin-nav-btn" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blogs</button>
       <button class="admin-nav-btn" data-tab="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
+      <button class="admin-nav-btn" data-tab="inquiries"><i class="fa-solid fa-inbox"></i> Inquiries</button>
+      <button class="admin-nav-btn" data-tab="backup"><i class="fa-solid fa-database"></i> Backup &amp; Reset</button>
       <button class="admin-nav-btn" id="logout-btn" style="margin-top: auto; color: #fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Lock</button>
     </aside>
 
     <main class="admin-main">
       <div class="admin-topbar">
         <div>
-          <h1 id="page-title" style="font-size: 1.65rem;">Dashboard Overview</h1>
-          <p style="color: var(--text-muted); font-size: 0.86rem;">Manage 36CODEHUB inquiries, projects, blog drafts &amp; verified reviews locally.</p>
+          <h1 id="page-title" style="font-size: 1.55rem;">Dashboard Overview</h1>
+          <p style="color: var(--text-muted); font-size: 0.84rem;">Sabhi sections yahin se edit karein — changes instantly <code>index.html</code> mein sync honge.</p>
         </div>
         <div class="admin-actions">
           <button class="btn btn-outline btn-sm" id="export-btn"><i class="fa-solid fa-download"></i> Export JSON</button>
-          <a href="index.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-globe"></i> View Site</a>
+          <a href="index.html" target="_blank" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Preview</a>
         </div>
       </div>
 
-      <!-- Tab: Dashboard -->
+      <!-- 1. Dashboard -->
       <section id="tab-dashboard" class="admin-panel active">
         <div class="admin-stats">
-          <div class="glass-card admin-stat"><h3 id="stat-inq">0</h3><p>Saved Inquiries</p></div>
-          <div class="glass-card admin-stat"><h3 id="stat-proj">0</h3><p>Portfolio Projects</p></div>
-          <div class="glass-card admin-stat"><h3 id="stat-blog">0</h3><p>Blog Drafts</p></div>
-          <div class="glass-card admin-stat"><h3 id="stat-rev">0</h3><p>Verified Reviews</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-services">0</h3><p>Services</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-products">0</h3><p>Products</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-projects">0</h3><p>Projects</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-team">0</h3><p>Team Members</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-blogs">0</h3><p>Blog Posts</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-reviews">0</h3><p>Reviews</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-inquiries">0</h3><p>Inquiries</p></div>
         </div>
         <div class="glass-card">
-          <h3>Quick Notice</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.45rem;">
-            Because GitHub &amp; Vercel static hosting has no built-in database, everything here is saved in your browser's <code>localStorage</code>. Use <strong>Export JSON</strong> regularly to back up your entries. For live multi-user CMS storage, connect your PHP/MySQL backend or a Node.js API.
+          <h3>Important Note</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.4rem;">
+            Static hosting (GitHub + Vercel) par database nahi hota, isliye saare changes aapke browser ke <code>localStorage</code> mein save hote hain. Kisi doosre device ya sabhi visitors ko same changes dikhane ke liye <strong>Export JSON</strong> download karke apni repository/HTML mein update karein (ya PHP/MySQL backend connect karein).
           </p>
         </div>
       </section>
 
-      <!-- Tab: Inquiries -->
-      <section id="tab-inquiries" class="admin-panel">
-        <form id="inq-form" class="glass-card" style="margin-bottom: 1.25rem;">
-          <h3 style="margin-bottom: 0.8rem;">Add Inquiry / Lead</h3>
+      <!-- 2. Site & Hero Settings -->
+      <section id="tab-site" class="admin-panel">
+        <form id="site-form" class="glass-card">
+          <h3 style="margin-bottom: 1rem;">General Branding, Hero &amp; Contact Settings</h3>
           <div class="admin-form-grid">
-            <input type="text" id="inq-name" placeholder="Client Name *" required />
-            <input type="text" id="inq-phone" placeholder="Phone / WhatsApp *" required />
-            <input type="text" id="inq-service" placeholder="Service (e.g. Website)" required />
-            <select id="inq-status">
-              <option>New</option>
-              <option>Contacted</option>
-              <option>Closed</option>
-            </select>
+            <div><label>Company Name</label><input id="s-name" required /></div>
+            <div><label>Tagline</label><input id="s-tagline" required /></div>
+            <div><label>Hero Headline</label><input id="s-hero-title" required /></div>
+            <div><label>WhatsApp Number (country code, no +)</label><input id="s-whatsapp" placeholder="919876543210" /></div>
+            <div><label>Public Email</label><input id="s-email" type="email" /></div>
+            <div><label>Display Phone</label><input id="s-phone" placeholder="+91 00000 00000" /></div>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Inquiry</button>
+          <div style="margin-bottom: 0.9rem;">
+            <label>Hero Subheading</label>
+            <textarea id="s-hero-sub" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Site Settings</button>
         </form>
-        <div class="glass-card">
-          <table class="admin-table">
-            <thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="inq-tbody"></tbody>
-          </table>
-        </div>
       </section>
 
-      <!-- Tab: Projects -->
+      <!-- 3. Services -->
+      <section id="tab-services" class="admin-panel">
+        <form id="service-form" class="glass-card" style="margin-bottom: 1.2rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Service</h3>
+          <div class="admin-form-grid">
+            <div><label>Title *</label><input id="sv-title" placeholder="Website Development" required /></div>
+            <div><label>Category Tag</label><input id="sv-tag" placeholder="Web" /></div>
+            <div><label>Image URL / Path</label><input id="sv-img" placeholder="assets/images/service-1.webp" /></div>
+            <div><label>Short Description *</label><input id="sv-desc" placeholder="Fast, SEO-ready websites..." required /></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Service</button>
+        </form>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Img</th><th>Title</th><th>Tag</th><th>Action</th></tr></thead><tbody id="sv-tbody"></tbody></table></div>
+      </section>
+
+      <!-- 4. Products -->
+      <section id="tab-products" class="admin-panel">
+        <form id="product-form" class="glass-card" style="margin-bottom: 1.2rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Digital Product</h3>
+          <div class="admin-form-grid">
+            <div><label>Product Name *</label><input id="pr-title" placeholder="WhatsApp Inquiry Bot" required /></div>
+            <div><label>Tag</label><input id="pr-tag" placeholder="Automation" /></div>
+            <div><label>Image URL / Path</label><input id="pr-img" placeholder="assets/images/product-1.webp" /></div>
+            <div><label>Description *</label><input id="pr-desc" placeholder="Short product details..." required /></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Product</button>
+        </form>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Img</th><th>Product</th><th>Tag</th><th>Action</th></tr></thead><tbody id="pr-tbody"></tbody></table></div>
+      </section>
+
+      <!-- 5. Projects -->
       <section id="tab-projects" class="admin-panel">
-        <form id="proj-form" class="glass-card" style="margin-bottom: 1.25rem;">
+        <form id="project-form" class="glass-card" style="margin-bottom: 1.2rem;">
           <h3 style="margin-bottom: 0.8rem;">Add Portfolio Project</h3>
           <div class="admin-form-grid">
-            <input type="text" id="proj-title" placeholder="Project Title *" required />
-            <input type="text" id="proj-cat" placeholder="Category (Web / App / SEO)" required />
-            <input type="text" id="proj-tech" placeholder="Tech Stack (HTML, JS...)" />
+            <div><label>Project Title *</label><input id="pj-title" placeholder="Apex Portal" required /></div>
+            <div><label>Category</label><select id="pj-cat"><option value="business">Business Website</option><option value="ecommerce">E-commerce</option><option value="webapp">Web App</option><option value="landing">Landing Page</option><option value="dashboard">Dashboard UI</option><option value="software">Custom Software</option></select></div>
+            <div><label>Image URL / Path</label><input id="pj-img" placeholder="assets/images/project-1.webp" /></div>
+            <div><label>Tech Stack (comma separated)</label><input id="pj-tech" placeholder="HTML5, CSS3, JS" /></div>
           </div>
+          <div style="margin-bottom:0.8rem;"><label>Description</label><input id="pj-desc" placeholder="Project overview..." /></div>
           <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Project</button>
         </form>
-        <div class="glass-card">
-          <table class="admin-table">
-            <thead><tr><th>Title</th><th>Category</th><th>Tech</th><th>Action</th></tr></thead>
-            <tbody id="proj-tbody"></tbody>
-          </table>
-        </div>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Img</th><th>Title</th><th>Category</th><th>Action</th></tr></thead><tbody id="pj-tbody"></tbody></table></div>
       </section>
 
-      <!-- Tab: Blogs -->
-      <section id="tab-blogs" class="admin-panel">
-        <form id="blog-form" class="glass-card" style="margin-bottom: 1.25rem;">
-          <h3 style="margin-bottom: 0.8rem;">Add Blog Post Draft</h3>
+      <!-- 6. Team -->
+      <section id="tab-team" class="admin-panel">
+        <form id="team-form" class="glass-card" style="margin-bottom: 1.2rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Team Member</h3>
           <div class="admin-form-grid">
-            <input type="text" id="blog-title" placeholder="Post Title *" required />
-            <input type="text" id="blog-tag" placeholder="Tag (SEO / AI / UI)" required />
-            <input type="text" id="blog-author" placeholder="Author" value="Nilkanth Patel" />
+            <div><label>Full Name *</label><input id="tm-name" placeholder="Full Name" required /></div>
+            <div><label>Role / Experience *</label><input id="tm-role" placeholder="Software Engineer" required /></div>
+            <div><label>Badge</label><input id="tm-badge" placeholder="Leadership / Engineering" /></div>
+            <div><label>Photo URL / Path</label><input id="tm-img" placeholder="assets/images/team-member.webp" /></div>
           </div>
-          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Draft</button>
+          <div style="margin-bottom:0.8rem;"><label>Short Bio *</label><textarea id="tm-bio" rows="2" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Member</button>
         </form>
-        <div class="glass-card">
-          <table class="admin-table">
-            <thead><tr><th>Title</th><th>Tag</th><th>Author</th><th>Action</th></tr></thead>
-            <tbody id="blog-tbody"></tbody>
-          </table>
-        </div>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Photo</th><th>Name</th><th>Role</th><th>Action</th></tr></thead><tbody id="tm-tbody"></tbody></table></div>
       </section>
 
-      <!-- Tab: Reviews -->
+      <!-- 7. Blogs -->
+      <section id="tab-blogs" class="admin-panel">
+        <form id="blog-form" class="glass-card" style="margin-bottom: 1.2rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Blog Post</h3>
+          <div class="admin-form-grid">
+            <div><label>Title *</label><input id="bl-title" required /></div>
+            <div><label>Tag</label><input id="bl-tag" placeholder="SEO / UI" /></div>
+            <div><label>Author</label><input id="bl-author" value="Nilkanth Patel" /></div>
+            <div><label>Image URL / Path</label><input id="bl-img" placeholder="assets/images/blog-1.webp" /></div>
+          </div>
+          <div style="margin-bottom:0.8rem;"><label>Summary *</label><textarea id="bl-desc" rows="2" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Publish Draft</button>
+        </form>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Img</th><th>Title</th><th>Author</th><th>Action</th></tr></thead><tbody id="bl-tbody"></tbody></table></div>
+      </section>
+
+      <!-- 8. Reviews -->
       <section id="tab-reviews" class="admin-panel">
-        <form id="rev-form" class="glass-card" style="margin-bottom: 1.25rem;">
+        <form id="review-form" class="glass-card" style="margin-bottom: 1.2rem;">
           <h3 style="margin-bottom: 0.8rem;">Add Verified Client Review</h3>
           <div class="admin-form-grid">
-            <input type="text" id="rev-name" placeholder="Client Name *" required />
-            <input type="text" id="rev-city" placeholder="City / Business" />
-            <select id="rev-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+            <div><label>Client Name *</label><input id="rv-name" required /></div>
+            <div><label>City / Business</label><input id="rv-city" placeholder="Raipur, Chhattisgarh" /></div>
+            <div><label>Rating</label><select id="rv-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
           </div>
-          <div class="form-group"><input type="text" id="rev-text" placeholder="Verified review comment *" required /></div>
+          <div style="margin-bottom:0.8rem;"><label>Comment *</label><textarea id="rv-text" rows="2" required></textarea></div>
           <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Review</button>
         </form>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Client</th><th>City</th><th>Rating</th><th>Action</th></tr></thead><tbody id="rv-tbody"></tbody></table></div>
+      </section>
+
+      <!-- 9. Inquiries -->
+      <section id="tab-inquiries" class="admin-panel">
+        <form id="inq-form" class="glass-card" style="margin-bottom: 1.2rem;">
+          <h3 style="margin-bottom: 0.8rem;">Log Lead / Inquiry</h3>
+          <div class="admin-form-grid">
+            <div><label>Name *</label><input id="iq-name" required /></div>
+            <div><label>Phone / Email *</label><input id="iq-contact" required /></div>
+            <div><label>Service</label><input id="iq-service" placeholder="Website" /></div>
+            <div><label>Status</label><select id="iq-status"><option>New</option><option>Contacted</option><option>Closed</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Lead</button>
+        </form>
+        <div class="glass-card"><table class="admin-table"><thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Status</th><th>Action</th></tr></thead><tbody id="iq-tbody"></tbody></table></div>
+      </section>
+
+      <!-- 10. Backup & Reset -->
+      <section id="tab-backup" class="admin-panel">
         <div class="glass-card">
-          <table class="admin-table">
-            <thead><tr><th>Client</th><th>City</th><th>Rating</th><th>Review</th><th>Action</th></tr></thead>
-            <tbody id="rev-tbody"></tbody>
-          </table>
+          <h3>Backup, Import &amp; Reset</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 1.2rem;">
+            Poora CMS data JSON file mein export karein, purana backup import karein, ya default 36CODEHUB data restore karein.
+          </p>
+          <div class="admin-actions">
+            <button class="btn btn-primary btn-sm" id="export-btn-2"><i class="fa-solid fa-download"></i> Download JSON Backup</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">
+              <i class="fa-solid fa-upload"></i> Import JSON
+              <input type="file" id="import-file" accept=".json" style="display:none;" />
+            </label>
+            <button class="btn btn-danger btn-sm" id="reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset to Defaults</button>
+          </div>
         </div>
       </section>
     </main>
@@ -197,72 +285,93 @@
 
   <script>
     (function () {
-      const STORE_KEY = "36codehub_admin_data_v1";
-      const DEMO_PIN = "3600"; // Change locally if needed
+      const STORE_KEY = "36codehub_full_cms_v1";
+      const DEMO_PIN = "3600";
 
-      const defaultData = {
-        inquiries: [],
-        projects: [{ title: "Apex Manufacturing Portal", category: "Business Website", tech: "HTML5, CSS3, JS" }],
-        blogs: [{ title: "Why Static Sites Win on Speed & SEO", tag: "Web Performance", author: "Nilkanth Patel" }],
-        reviews: []
+      const defaultCMS = {
+        site: {
+          name: "36CODEHUB",
+          tagline: "Innovate. Develop. Transform.",
+          heroTitle: "Building Digital Solutions for Tomorrow",
+          heroSub: "36CODEHUB transforms ideas into powerful digital experiences through innovative software, modern web technologies and intelligent automation.",
+          whatsapp: "910000000000",
+          email: "36codehub@gmail.com",
+          phone: "+91 00000 00000"
+        },
+        services: [
+          { title: "Website Development", tag: "Web", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80", desc: "Responsive, SEO-ready business websites built for speed and lead generation." }
+        ],
+        products: [
+          { title: "WhatsApp Inquiry Bot", tag: "Automation", img: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=800&q=80", desc: "Node.js-based automated messaging and lead triage workflow." }
+        ],
+        projects: [
+          { title: "Apex Manufacturing Portal", category: "business", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80", tech: "HTML5, CSS3, JS", desc: "Corporate multi-page website with inquiry automation." }
+        ],
+        team: [
+          { name: "Nilkanth Patel", role: "Founder & Full-Stack Web Developer, 36CODEHUB", badge: "Founder", img: "assets/images/founder-nilkanth.webp", bio: "BCA graduate leading full-stack web development, automation, and SEO at 36CODEHUB." },
+          { name: "Heera Patel", role: "Founder & Director, 36CODEHUB", badge: "Director", img: "assets/images/team-heera-patel.webp", bio: "Leading business strategy, client partnerships, and operational direction at 36CODEHUB." },
+          { name: "Sagar Kumar", role: "Software Engineer • Ex-Government of Ministry of Chhattisgarh", badge: "Software Engineer", img: "assets/images/team-sagar-kumar.webp", bio: "Experienced in structured systems, compliance-ready workflows, and scalable web applications." },
+          { name: "Ramkishan Maitry", role: "Software Engineer • 15 Years Experience (TCS & MNCs)", badge: "Senior Engineer", img: "assets/images/team-ramkishan-maitry.webp", bio: "Enterprise software engineering veteran guiding architecture, quality, and delivery." }
+        ],
+        blogs: [
+          { title: "Why Static Sites Win on Speed & SEO", tag: "Web Performance", author: "Nilkanth Patel", img: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=800&q=80", desc: "Clean HTML5/CSS3/JS sites deployed on CDNs load fast and minimize overhead." }
+        ],
+        reviews: [],
+        inquiries: []
       };
 
-      function loadData() {
-        try { return JSON.parse(localStorage.getItem(STORE_KEY)) || defaultData; }
-        catch { return defaultData; }
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      const load = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || structuredClone(defaultCMS); } catch { return structuredClone(defaultCMS); } };
+      const save = (d) => { localStorage.setItem(STORE_KEY, JSON.stringify(d)); showToast("Saved & synced!"); };
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg; t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
       }
-      function saveData(d) { localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
-
-      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
       function render() {
-        const d = loadData();
-        document.getElementById("stat-inq").textContent = d.inquiries.length;
-        document.getElementById("stat-proj").textContent = d.projects.length;
-        document.getElementById("stat-blog").textContent = d.blogs.length;
-        document.getElementById("stat-rev").textContent = d.reviews.length;
+        const d = load();
+        document.getElementById("stat-services").textContent = d.services.length;
+        document.getElementById("stat-products").textContent = d.products.length;
+        document.getElementById("stat-projects").textContent = d.projects.length;
+        document.getElementById("stat-team").textContent = d.team.length;
+        document.getElementById("stat-blogs").textContent = d.blogs.length;
+        document.getElementById("stat-reviews").textContent = d.reviews.length;
+        document.getElementById("stat-inquiries").textContent = d.inquiries.length;
 
-        document.getElementById("inq-tbody").innerHTML = d.inquiries.map((x, i) =>
-          `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.service)}</td><td><span class="status-pill">${esc(x.status)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delItem('inquiries',${i})">Delete</button></td></tr>`
-        ).join("") || `<tr><td colspan="5" style="color:var(--text-muted)">No inquiries yet.</td></tr>`;
+        document.getElementById("s-name").value = d.site.name || "";
+        document.getElementById("s-tagline").value = d.site.tagline || "";
+        document.getElementById("s-hero-title").value = d.site.heroTitle || "";
+        document.getElementById("s-hero-sub").value = d.site.heroSub || "";
+        document.getElementById("s-whatsapp").value = d.site.whatsapp || "";
+        document.getElementById("s-email").value = d.site.email || "";
+        document.getElementById("s-phone").value = d.site.phone || "";
 
-        document.getElementById("proj-tbody").innerHTML = d.projects.map((x, i) =>
-          `<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${esc(x.tech)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('projects',${i})">Delete</button></td></tr>`
-        ).join("");
+        const imgCell = (u) => u ? `<img src="${esc(u)}" class="admin-thumb" onerror="this.style.display='none'"/>` : "-";
 
-        document.getElementById("blog-tbody").innerHTML = d.blogs.map((x, i) =>
-          `<tr><td>${esc(x.title)}</td><td><span class="status-pill">${esc(x.tag)}</span></td><td>${esc(x.author)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('blogs',${i})">Delete</button></td></tr>`
-        ).join("");
-
-        document.getElementById("rev-tbody").innerHTML = d.reviews.map((x, i) =>
-          `<tr><td>${esc(x.name)}</td><td>${esc(x.city)}</td><td>${esc(x.rating)}/5</td><td>${esc(x.text)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('reviews',${i})">Delete</button></td></tr>`
-        ).join("") || `<tr><td colspan="5" style="color:var(--text-muted)">No verified reviews added yet.</td></tr>`;
+        document.getElementById("sv-tbody").innerHTML = d.services.map((x,i) => `<tr><td>${imgCell(x.img)}</td><td>${esc(x.title)}</td><td><span class="status-pill">${esc(x.tag)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delCMS('services',${i})">Delete</button></td></tr>`).join("");
+        document.getElementById("pr-tbody").innerHTML = d.products.map((x,i) => `<tr><td>${imgCell(x.img)}</td><td>${esc(x.title)}</td><td><span class="status-pill">${esc(x.tag)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delCMS('products',${i})">Delete</button></td></tr>`).join("");
+        document.getElementById("pj-tbody").innerHTML = d.projects.map((x,i) => `<tr><td>${imgCell(x.img)}</td><td>${esc(x.title)}</td><td><span class="status-pill">${esc(x.category)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delCMS('projects',${i})">Delete</button></td></tr>`).join("");
+        document.getElementById("tm-tbody").innerHTML = d.team.map((x,i) => `<tr><td>${imgCell(x.img)}</td><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td><button class="btn btn-danger btn-sm" onclick="delCMS('team',${i})">Delete</button></td></tr>`).join("");
+        document.getElementById("bl-tbody").innerHTML = d.blogs.map((x,i) => `<tr><td>${imgCell(x.img)}</td><td>${esc(x.title)}</td><td>${esc(x.author)}</td><td><button class="btn btn-danger btn-sm" onclick="delCMS('blogs',${i})">Delete</button></td></tr>`).join("");
+        document.getElementById("rv-tbody").innerHTML = d.reviews.map((x,i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.city)}</td><td>${esc(x.rating)}/5</td><td><button class="btn btn-danger btn-sm" onclick="delCMS('reviews',${i})">Delete</button></td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--text-muted)">No reviews added.</td></tr>`;
+        document.getElementById("iq-tbody").innerHTML = d.inquiries.map((x,i) => `<tr><td>${esc(x.name)}</td><td>${esc(x.contact)}</td><td>${esc(x.service)}</td><td><span class="status-pill">${esc(x.status)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delCMS('inquiries',${i})">Delete</button></td></tr>`).join("") || `<tr><td colspan="5" style="color:var(--text-muted)">No inquiries yet.</td></tr>`;
       }
 
-      window.delItem = function (key, idx) {
-        const d = loadData();
-        d[key].splice(idx, 1);
-        saveData(d);
-        render();
-      };
+      window.delCMS = (k, i) => { const d = load(); d[k].splice(i, 1); save(d); render(); };
 
-      // Login Gate
-      const gate = document.getElementById("login-gate");
-      const app = document.getElementById("admin-app");
+      // Login
       document.getElementById("login-form").addEventListener("submit", (e) => {
         e.preventDefault();
         if (document.getElementById("admin-pin").value === DEMO_PIN) {
-          gate.style.display = "none";
-          app.style.display = "grid";
+          document.getElementById("login-gate").style.display = "none";
+          document.getElementById("admin-app").style.display = "grid";
           render();
-        } else {
-          document.getElementById("login-err").textContent = "Invalid PIN (demo PIN is 3600).";
-        }
+        } else { document.getElementById("login-err").textContent = "Wrong PIN (default: 3600)"; }
       });
       document.getElementById("logout-btn").addEventListener("click", () => {
-        app.style.display = "none";
-        gate.style.display = "grid";
-        document.getElementById("admin-pin").value = "";
+        document.getElementById("admin-app").style.display = "none";
+        document.getElementById("login-gate").style.display = "grid";
       });
 
       // Tabs
@@ -276,60 +385,70 @@
         });
       });
 
-      // Forms
-      document.getElementById("inq-form").addEventListener("submit", (e) => {
+      // Save Site Settings
+      document.getElementById("site-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const d = loadData();
-        d.inquiries.unshift({
-          name: document.getElementById("inq-name").value.trim(),
-          phone: document.getElementById("inq-phone").value.trim(),
-          service: document.getElementById("inq-service").value.trim(),
-          status: document.getElementById("inq-status").value
-        });
-        saveData(d); e.target.reset(); render();
+        const d = load();
+        d.site = {
+          name: document.getElementById("s-name").value.trim(),
+          tagline: document.getElementById("s-tagline").value.trim(),
+          heroTitle: document.getElementById("s-hero-title").value.trim(),
+          heroSub: document.getElementById("s-hero-sub").value.trim(),
+          whatsapp: document.getElementById("s-whatsapp").value.trim(),
+          email: document.getElementById("s-email").value.trim(),
+          phone: document.getElementById("s-phone").value.trim()
+        };
+        save(d);
       });
 
-      document.getElementById("proj-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const d = loadData();
-        d.projects.unshift({
-          title: document.getElementById("proj-title").value.trim(),
-          category: document.getElementById("proj-cat").value.trim(),
-          tech: document.getElementById("proj-tech").value.trim()
+      // Add Handlers
+      const bindAdd = (id, key, mapFn) => {
+        document.getElementById(id).addEventListener("submit", (e) => {
+          e.preventDefault();
+          const d = load();
+          d[key].unshift(mapFn());
+          save(d); e.target.reset(); render();
         });
-        saveData(d); e.target.reset(); render();
-      });
+      };
+      bindAdd("service-form", "services", () => ({ title: sv_val("sv-title"), tag: sv_val("sv-tag") || "IT", img: sv_val("sv-img"), desc: sv_val("sv-desc") }));
+      bindAdd("product-form", "products", () => ({ title: sv_val("pr-title"), tag: sv_val("pr-tag") || "Tool", img: sv_val("pr-img"), desc: sv_val("pr-desc") }));
+      bindAdd("project-form", "projects", () => ({ title: sv_val("pj-title"), category: sv_val("pj-cat"), img: sv_val("pj-img"), tech: sv_val("pj-tech"), desc: sv_val("pj-desc") }));
+      bindAdd("team-form", "team", () => ({ name: sv_val("tm-name"), role: sv_val("tm-role"), badge: sv_val("tm-badge") || "Team", img: sv_val("tm-img"), bio: sv_val("tm-bio") }));
+      bindAdd("blog-form", "blogs", () => ({ title: sv_val("bl-title"), tag: sv_val("bl-tag") || "Update", author: sv_val("bl-author") || "Nilkanth Patel", img: sv_val("bl-img"), desc: sv_val("bl-desc") }));
+      bindAdd("review-form", "reviews", () => ({ name: sv_val("rv-name"), city: sv_val("rv-city") || "India", rating: sv_val("rv-rating"), text: sv_val("rv-text") }));
+      bindAdd("inq-form", "inquiries", () => ({ name: sv_val("iq-name"), contact: sv_val("iq-contact"), service: sv_val("iq-service"), status: sv_val("iq-status") }));
+      function sv_val(id) { return document.getElementById(id).value.trim(); }
 
-      document.getElementById("blog-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const d = loadData();
-        d.blogs.unshift({
-          title: document.getElementById("blog-title").value.trim(),
-          tag: document.getElementById("blog-tag").value.trim(),
-          author: document.getElementById("blog-author").value.trim() || "Nilkanth Patel"
-        });
-        saveData(d); e.target.reset(); render();
-      });
-
-      document.getElementById("rev-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const d = loadData();
-        d.reviews.unshift({
-          name: document.getElementById("rev-name").value.trim(),
-          city: document.getElementById("rev-city").value.trim() || "India",
-          rating: document.getElementById("rev-rating").value,
-          text: document.getElementById("rev-text").value.trim()
-        });
-        saveData(d); e.target.reset(); render();
-      });
-
-      // Export JSON Backup
-      document.getElementById("export-btn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
+      // Export / Import / Reset
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(load(), null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "36codehub-backup.json";
+        a.download = "36codehub-cms-backup.json";
         a.click();
+      }
+      document.getElementById("export-btn").addEventListener("click", exportJSON);
+      document.getElementById("export-btn-2").addEventListener("click", exportJSON);
+
+      document.getElementById("import-file").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            localStorage.setItem(STORE_KEY, JSON.stringify(parsed));
+            render(); showToast("Backup imported!");
+          } catch { alert("Invalid JSON file."); }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        if (confirm("Reset all CMS changes back to defaults?")) {
+          localStorage.removeItem(STORE_KEY);
+          render(); showToast("Defaults restored!");
+        }
       });
     })();
   </script>
