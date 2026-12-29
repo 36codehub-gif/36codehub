@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | 36CODEHUB — Demo Projects &amp; Showcase</title>
+  <meta name="description" content="Browse 36CODEHUB demo projects across business websites, e-commerce, web apps, landing pages, dashboard UI, and custom software." />
+  <link rel="canonical" href="https://www.36codehub.com/portfolio.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn-primary btn-sm nav-cta">Get Quote</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main style="padding-top: 6rem;">
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">Portfolio</span>
+          <h1>Interactive Demo Showcase</h1>
+          <p>Clearly marked demo concepts illustrating our UI, responsiveness, and frontend architecture.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter portfolio projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="business">Business Websites</button>
+          <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+          <button class="filter-btn" data-filter="webapp">Web Apps</button>
+          <button class="filter-btn" data-filter="landing">Landing Pages</button>
+          <button class="filter-btn" data-filter="dashboard">Dashboard UI</button>
+          <button class="filter-btn" data-filter="software">Custom Software</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card glass-card" data-category="business"><div class="portfolio-thumb thumb-1"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>Apex Manufacturing Portal</h3><p>Corporate multi-page layout with product catalog and WhatsApp inquiry flow.</p><div class="tag-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+          <article class="portfolio-card glass-card" data-category="ecommerce"><div class="portfolio-thumb thumb-2"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>NovaKart Storefront UI</h3><p>Clean online store interface with category filters and responsive product grids.</p><div class="tag-list"><span>HTML5</span><span>CSS Grid</span><span>JS</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+          <article class="portfolio-card glass-card" data-category="webapp"><div class="portfolio-thumb thumb-3"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>TaskFlow Team Web App</h3><p>Lightweight browser task board utilizing client-side LocalStorage state.</p><div class="tag-list"><span>Vanilla JS</span><span>LocalStorage</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+          <article class="portfolio-card glass-card" data-category="landing"><div class="portfolio-thumb thumb-4"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>CloudPulse SaaS Launch</h3><p>Dark-tech hero landing page built with GSAP scroll triggers and Three.js.</p><div class="tag-list"><span>GSAP</span><span>Three.js</span><span>SEO</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+          <article class="portfolio-card glass-card" data-category="dashboard"><div class="portfolio-thumb thumb-5"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>MetricsPro Analytics UI</h3><p>Responsive dark-mode KPI dashboard layout for sales and operational metrics.</p><div class="tag-list"><span>HTML5</span><span>CSS3</span><span>UI/UX</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+          <article class="portfolio-card glass-card" data-category="software"><div class="portfolio-thumb thumb-6"><span class="demo-badge">Demo Project</span></div><div class="portfolio-body"><h3>SmartQuote Estimator</h3><p>Interactive scope and quote generator with instant WhatsApp message export.</p><div class="tag-list"><span>JavaScript</span><span>Automation</span></div><div class="portfolio-actions"><a href="quote.html" class="btn btn-sm btn-primary">Request Similar</a><a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub</a></div></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="brand"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a><p class="footer-desc">Innovate. Develop. Transform. Software development &amp; IT solutions for India and international clients.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="technologies.html">Technologies</a></li><li><a href="industries.html">Industries</a></li><li><a href="blog.html">Blog</a></li><li><a href="quote.html">Get a Quote</a></li></ul></div>
+      <div><h4>Legal &amp; Contact</h4><ul><li><a href="mailto:36codehub@gmail.com">36codehub@gmail.com</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="contact.html">Contact Page</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; <span id="year">2026</span> 36CODEHUB. All rights reserved.</p></div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
