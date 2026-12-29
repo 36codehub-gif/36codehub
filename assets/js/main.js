@@ -141,4 +141,49 @@
   }, { passive: true });
 })();
 
+// Interactive Review Star Picker & WhatsApp Submission
+(function () {
+  const picker = document.getElementById("star-picker");
+  const ratingInput = document.getElementById("r-rating");
+  const form = document.getElementById("review-form");
+  const statusEl = document.getElementById("review-status");
+  if (!picker || !form) return;
+
+  const stars = Array.from(picker.querySelectorAll("button"));
+  function setStars(val) {
+    ratingInput.value = String(val);
+    stars.forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.star) <= val);
+    });
+  }
+  setStars(5);
+
+  stars.forEach((btn) => {
+    btn.addEventListener("click", () => setStars(Number(btn.dataset.star)));
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("r-name").value.trim();
+    const business = document.getElementById("r-business").value.trim() || "Not provided";
+    const rating = ratingInput.value;
+    const text = document.getElementById("r-text").value.trim();
+
+    if (!name || !text) {
+      statusEl.className = "status-err";
+      statusEl.textContent = "Please enter your name and feedback.";
+      return;
+    }
+
+    const num = (typeof CONFIG !== "undefined" && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : "910000000000";
+    const msg = `New Client Review for 36CODEHUB:\n\nName: ${name}\nBusiness/City: ${business}\nRating: ${rating}/5 Stars\nFeedback: ${text}`;
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+
+    statusEl.className = "status-ok";
+    statusEl.textContent = "Thank you! WhatsApp draft opened to submit your review for verification.";
+    form.reset();
+    setStars(5);
+  });
+})();
+
 
