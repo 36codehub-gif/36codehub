@@ -487,4 +487,70 @@ img { max-width: 100%; display: block; }
   }
 }
 
+/* Client Reviews Section */
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.review-empty-state {
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+}
+
+.review-empty-state > i {
+  font-size: 2.2rem;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+
+.review-empty-state p {
+  color: var(--text-muted);
+  max-width: 440px;
+  margin: 0.6rem auto 1.25rem;
+  font-size: 0.94rem;
+}
+
+.review-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.review-badges span {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  border: 1px solid var(--glass-border);
+}
+
+.star-picker {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.star-picker button {
+  background: none;
+  border: none;
+  font-size: 1.45rem;
+  color: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.star-picker button.active,
+.star-picker button:hover {
+  color: #fbbf24;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .reviews-layout { grid-template-columns: 1fr; }
+}
+
 
