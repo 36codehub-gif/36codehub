@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | 36CODEHUB</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .admin-wrap { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .admin-sidebar {
+      background: #040c18; border-right: 1px solid var(--glass-border);
+      padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .admin-nav-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: var(--light-grey); padding: 0.72rem 0.9rem; border-radius: 10px;
+      cursor: pointer; font-size: 0.92rem; display: flex; align-items: center; gap: 0.65rem;
+      transition: var(--transition);
+    }
+    .admin-nav-btn:hover, .admin-nav-btn.active {
+      background: var(--accent-dim); border-color: var(--glass-border); color: var(--accent);
+    }
+    .admin-main { padding: 2rem; overflow-x: auto; }
+    .admin-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem; }
+    .admin-stat { padding: 1.2rem; }
+    .admin-stat h3 { font-size: 1.9rem; color: var(--accent); }
+    .admin-stat p { font-size: 0.85rem; color: var(--text-muted); }
+    .admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+    .admin-table th, .admin-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .admin-table th { color: var(--accent); font-weight: 600; }
+    .status-pill {
+      padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: var(--accent-dim); color: var(--accent); border: 1px solid var(--glass-border);
+    }
+    .admin-actions { display: flex; gap: 0.45rem; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.3); }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .login-gate { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+    .login-box { width: min(420px, 100%); text-align: center; }
+    @media (max-width: 860px) {
+      .admin-wrap { grid-template-columns: 1fr; }
+      .admin-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--glass-border); }
+      .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Client-side Demo Gate -->
+  <div id="login-gate" class="login-gate">
+    <form id="login-form" class="glass-card login-box">
+      <div class="brand" style="margin-bottom: 0.75rem;"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></div>
+      <h2>Admin Workspace</h2>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0 1.25rem;">
+        Static browser demo (data stored in <code>localStorage</code>). Default PIN: <code>3600</code>
+      </p>
+      <div class="form-group">
+        <input type="password" id="admin-pin" placeholder="Enter Admin PIN" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-lock-open"></i> Open Dashboard</button>
+      <div id="login-err" class="status-err" style="margin-top: 0.6rem; font-size: 0.85rem;"></div>
+      <a href="index.html" class="btn btn-ghost btn-sm" style="margin-top: 0.8rem;">&larr; Back to Website</a>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-app" class="admin-wrap" style="display: none;">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="brand" style="margin: 0 0 1.2rem 0.5rem;"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+      <button class="admin-nav-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+      <button class="admin-nav-btn" data-tab="inquiries"><i class="fa-solid fa-inbox"></i> Inquiries</button>
+      <button class="admin-nav-btn" data-tab="projects"><i class="fa-solid fa-layer-group"></i> Projects</button>
+      <button class="admin-nav-btn" data-tab="blogs"><i class="fa-solid fa-newspaper"></i> Blogs</button>
+      <button class="admin-nav-btn" data-tab="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
+      <button class="admin-nav-btn" id="logout-btn" style="margin-top: auto; color: #fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Lock</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="page-title" style="font-size: 1.65rem;">Dashboard Overview</h1>
+          <p style="color: var(--text-muted); font-size: 0.86rem;">Manage 36CODEHUB inquiries, projects, blog drafts &amp; verified reviews locally.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-outline btn-sm" id="export-btn"><i class="fa-solid fa-download"></i> Export JSON</button>
+          <a href="index.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-globe"></i> View Site</a>
+        </div>
+      </div>
+
+      <!-- Tab: Dashboard -->
+      <section id="tab-dashboard" class="admin-panel active">
+        <div class="admin-stats">
+          <div class="glass-card admin-stat"><h3 id="stat-inq">0</h3><p>Saved Inquiries</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-proj">0</h3><p>Portfolio Projects</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-blog">0</h3><p>Blog Drafts</p></div>
+          <div class="glass-card admin-stat"><h3 id="stat-rev">0</h3><p>Verified Reviews</p></div>
+        </div>
+        <div class="glass-card">
+          <h3>Quick Notice</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.45rem;">
+            Because GitHub &amp; Vercel static hosting has no built-in database, everything here is saved in your browser's <code>localStorage</code>. Use <strong>Export JSON</strong> regularly to back up your entries. For live multi-user CMS storage, connect your PHP/MySQL backend or a Node.js API.
+          </p>
+        </div>
+      </section>
+
+      <!-- Tab: Inquiries -->
+      <section id="tab-inquiries" class="admin-panel">
+        <form id="inq-form" class="glass-card" style="margin-bottom: 1.25rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Inquiry / Lead</h3>
+          <div class="admin-form-grid">
+            <input type="text" id="inq-name" placeholder="Client Name *" required />
+            <input type="text" id="inq-phone" placeholder="Phone / WhatsApp *" required />
+            <input type="text" id="inq-service" placeholder="Service (e.g. Website)" required />
+            <select id="inq-status">
+              <option>New</option>
+              <option>Contacted</option>
+              <option>Closed</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Inquiry</button>
+        </form>
+        <div class="glass-card">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="inq-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Projects -->
+      <section id="tab-projects" class="admin-panel">
+        <form id="proj-form" class="glass-card" style="margin-bottom: 1.25rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Portfolio Project</h3>
+          <div class="admin-form-grid">
+            <input type="text" id="proj-title" placeholder="Project Title *" required />
+            <input type="text" id="proj-cat" placeholder="Category (Web / App / SEO)" required />
+            <input type="text" id="proj-tech" placeholder="Tech Stack (HTML, JS...)" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Project</button>
+        </form>
+        <div class="glass-card">
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Tech</th><th>Action</th></tr></thead>
+            <tbody id="proj-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Blogs -->
+      <section id="tab-blogs" class="admin-panel">
+        <form id="blog-form" class="glass-card" style="margin-bottom: 1.25rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Blog Post Draft</h3>
+          <div class="admin-form-grid">
+            <input type="text" id="blog-title" placeholder="Post Title *" required />
+            <input type="text" id="blog-tag" placeholder="Tag (SEO / AI / UI)" required />
+            <input type="text" id="blog-author" placeholder="Author" value="Nilkanth Patel" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Save Draft</button>
+        </form>
+        <div class="glass-card">
+          <table class="admin-table">
+            <thead><tr><th>Title</th><th>Tag</th><th>Author</th><th>Action</th></tr></thead>
+            <tbody id="blog-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab: Reviews -->
+      <section id="tab-reviews" class="admin-panel">
+        <form id="rev-form" class="glass-card" style="margin-bottom: 1.25rem;">
+          <h3 style="margin-bottom: 0.8rem;">Add Verified Client Review</h3>
+          <div class="admin-form-grid">
+            <input type="text" id="rev-name" placeholder="Client Name *" required />
+            <input type="text" id="rev-city" placeholder="City / Business" />
+            <select id="rev-rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+          <div class="form-group"><input type="text" id="rev-text" placeholder="Verified review comment *" required /></div>
+          <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Review</button>
+        </form>
+        <div class="glass-card">
+          <table class="admin-table">
+            <thead><tr><th>Client</th><th>City</th><th>Rating</th><th>Review</th><th>Action</th></tr></thead>
+            <tbody id="rev-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORE_KEY = "36codehub_admin_data_v1";
+      const DEMO_PIN = "3600"; // Change locally if needed
+
+      const defaultData = {
+        inquiries: [],
+        projects: [{ title: "Apex Manufacturing Portal", category: "Business Website", tech: "HTML5, CSS3, JS" }],
+        blogs: [{ title: "Why Static Sites Win on Speed & SEO", tag: "Web Performance", author: "Nilkanth Patel" }],
+        reviews: []
+      };
+
+      function loadData() {
+        try { return JSON.parse(localStorage.getItem(STORE_KEY)) || defaultData; }
+        catch { return defaultData; }
+      }
+      function saveData(d) { localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+
+      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function render() {
+        const d = loadData();
+        document.getElementById("stat-inq").textContent = d.inquiries.length;
+        document.getElementById("stat-proj").textContent = d.projects.length;
+        document.getElementById("stat-blog").textContent = d.blogs.length;
+        document.getElementById("stat-rev").textContent = d.reviews.length;
+
+        document.getElementById("inq-tbody").innerHTML = d.inquiries.map((x, i) =>
+          `<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.service)}</td><td><span class="status-pill">${esc(x.status)}</span></td><td><button class="btn btn-danger btn-sm" onclick="delItem('inquiries',${i})">Delete</button></td></tr>`
+        ).join("") || `<tr><td colspan="5" style="color:var(--text-muted)">No inquiries yet.</td></tr>`;
+
+        document.getElementById("proj-tbody").innerHTML = d.projects.map((x, i) =>
+          `<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${esc(x.tech)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('projects',${i})">Delete</button></td></tr>`
+        ).join("");
+
+        document.getElementById("blog-tbody").innerHTML = d.blogs.map((x, i) =>
+          `<tr><td>${esc(x.title)}</td><td><span class="status-pill">${esc(x.tag)}</span></td><td>${esc(x.author)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('blogs',${i})">Delete</button></td></tr>`
+        ).join("");
+
+        document.getElementById("rev-tbody").innerHTML = d.reviews.map((x, i) =>
+          `<tr><td>${esc(x.name)}</td><td>${esc(x.city)}</td><td>${esc(x.rating)}/5</td><td>${esc(x.text)}</td><td><button class="btn btn-danger btn-sm" onclick="delItem('reviews',${i})">Delete</button></td></tr>`
+        ).join("") || `<tr><td colspan="5" style="color:var(--text-muted)">No verified reviews added yet.</td></tr>`;
+      }
+
+      window.delItem = function (key, idx) {
+        const d = loadData();
+        d[key].splice(idx, 1);
+        saveData(d);
+        render();
+      };
+
+      // Login Gate
+      const gate = document.getElementById("login-gate");
+      const app = document.getElementById("admin-app");
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (document.getElementById("admin-pin").value === DEMO_PIN) {
+          gate.style.display = "none";
+          app.style.display = "grid";
+          render();
+        } else {
+          document.getElementById("login-err").textContent = "Invalid PIN (demo PIN is 3600).";
+        }
+      });
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        app.style.display = "none";
+        gate.style.display = "grid";
+        document.getElementById("admin-pin").value = "";
+      });
+
+      // Tabs
+      document.querySelectorAll(".admin-nav-btn[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".admin-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+          document.getElementById("page-title").textContent = btn.textContent.trim();
+        });
+      });
+
+      // Forms
+      document.getElementById("inq-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = loadData();
+        d.inquiries.unshift({
+          name: document.getElementById("inq-name").value.trim(),
+          phone: document.getElementById("inq-phone").value.trim(),
+          service: document.getElementById("inq-service").value.trim(),
+          status: document.getElementById("inq-status").value
+        });
+        saveData(d); e.target.reset(); render();
+      });
+
+      document.getElementById("proj-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = loadData();
+        d.projects.unshift({
+          title: document.getElementById("proj-title").value.trim(),
+          category: document.getElementById("proj-cat").value.trim(),
+          tech: document.getElementById("proj-tech").value.trim()
+        });
+        saveData(d); e.target.reset(); render();
+      });
+
+      document.getElementById("blog-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = loadData();
+        d.blogs.unshift({
+          title: document.getElementById("blog-title").value.trim(),
+          tag: document.getElementById("blog-tag").value.trim(),
+          author: document.getElementById("blog-author").value.trim() || "Nilkanth Patel"
+        });
+        saveData(d); e.target.reset(); render();
+      });
+
+      document.getElementById("rev-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = loadData();
+        d.reviews.unshift({
+          name: document.getElementById("rev-name").value.trim(),
+          city: document.getElementById("rev-city").value.trim() || "India",
+          rating: document.getElementById("rev-rating").value,
+          text: document.getElementById("rev-text").value.trim()
+        });
+        saveData(d); e.target.reset(); render();
+      });
+
+      // Export JSON Backup
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "36codehub-backup.json";
+        a.click();
+      });
+    })();
+  </script>
+</body>
+</html>
