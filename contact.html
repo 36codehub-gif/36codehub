@@ -1,129 +1,483 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Contact Us | 36CODEHUB — Start Your Project</title>
-  <meta name="description" content="Contact 36CODEHUB for web development, custom software, mobile UI, AI automation, and SEO inquiries via WhatsApp, email, or call." />
+
+  <meta name="description" content="Contact 36CODEHUB for professional web development, custom software, mobile UI, AI automation, and SEO services. Get in touch via WhatsApp, email, or call." />
+
+  <meta name="keywords" content="36CODEHUB, Contact 36CODEHUB, Website Development, Software Development, AI Automation, Web Design India" />
+
+  <meta name="author" content="36CODEHUB" />
+
+  <meta name="robots" content="index, follow" />
+
+  <meta name="theme-color" content="#071426" />
+
   <link rel="canonical" href="https://www.36codehub.com/contact.html" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <!-- Leaflet Map CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/animations.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
+
 </head>
+
 <body>
+
+  <!-- SCROLL PROGRESS -->
   <div id="scroll-progress" aria-hidden="true"></div>
+
+
+  <!-- NAVBAR -->
   <header class="navbar scrolled" id="navbar">
+
     <div class="container nav-container">
-      <a href="index.html" class="brand"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+
+      <a href="index.html" class="brand">
+        <span class="brand-mark">36</span>
+        <span class="brand-text">CODEHUB</span>
+      </a>
+
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="pricing.html">Pricing</a>
         <a href="blog.html">Blog</a>
+
         <a href="contact.html" class="active">Contact</a>
-        <a href="quote.html" class="btn btn-primary btn-sm nav-cta">Get Quote</a>
+
+        <a href="quote.html" class="btn btn-primary btn-sm nav-cta">
+          Get Quote
+        </a>
+
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </button>
+
     </div>
+
   </header>
 
+
+  <!-- MAIN CONTENT -->
   <main style="padding-top: 6rem;">
+
+
+    <!-- CONTACT SECTION -->
     <section class="section">
+
       <div class="container split-grid">
+
+
+        <!-- CONTACT INFORMATION -->
         <div class="contact-info">
-          <span class="section-label">Contact 36CODEHUB</span>
-          <h1>Let's Build Something Meaningful</h1>
+
+          <span class="section-label">
+            Contact 36CODEHUB
+          </span>
+
+          <h1>
+            Let's Build Something Meaningful
+          </h1>
+
           <p style="color: var(--text-muted); margin-top: 0.75rem;">
-            Reach out directly for web, software, or automation projects across India and international regions.
+
+            Reach out directly for web development, custom software,
+            mobile applications, AI automation, and digital solutions
+            across India and international regions.
+
           </p>
+
+
+          <!-- QUICK CONTACT ACTIONS -->
           <div class="contact-quick-actions">
-            <a href="#" id="quick-whatsapp-btn" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> WhatsApp Inquiry</a>
-            <a href="mailto:36codehub@gmail.com" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> 36codehub@gmail.com</a>
-            <a href="tel:+9111717276" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> Call (Configurable)</a>
+
+
+            <!-- WHATSAPP -->
+            <a
+              href="https://wa.me/919111717276?text=Hello%2036CODEHUB%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              id="quick-whatsapp-btn"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              <i class="fa-brands fa-whatsapp"></i>
+              WhatsApp Inquiry
+
+            </a>
+
+
+            <!-- EMAIL -->
+            <a
+              href="mailto:36codehub@gmail.com"
+              class="btn btn-outline">
+
+              <i class="fa-solid fa-envelope"></i>
+              36codehub@gmail.com
+
+            </a>
+
+
+            <!-- CALL -->
+            <a
+              href="tel:+919111717276"
+              id="quick-call-btn"
+              class="btn btn-ghost">
+
+              <i class="fa-solid fa-phone"></i>
+              Call: +91 9111717276
+
+            </a>
+
           </div>
-          <p class="form-disclaimer"><i class="fa-solid fa-circle-info"></i> Static hosting note: This form validates your inputs and opens a ready-to-send WhatsApp message or email draft. It does not store submissions in a database.</p>
+
+
+          <!-- FORM DISCLAIMER -->
+          <p class="form-disclaimer">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            This form validates your inputs and opens a ready-to-send
+            WhatsApp message or email draft. Submissions are not stored
+            in a database.
+
+          </p>
+
+
+          <!-- CONTACT DETAILS -->
+          <div class="contact-details">
+
+            <div class="contact-detail-item">
+
+              <i class="fa-solid fa-phone"></i>
+
+              <div>
+                <strong>Phone</strong>
+                <p>+91 9111717276</p>
+              </div>
+
+            </div>
+
+            <div class="contact-detail-item">
+
+              <i class="fa-solid fa-envelope"></i>
+
+              <div>
+                <strong>Email</strong>
+                <p>36codehub@gmail.com</p>
+              </div>
+
+            </div>
+
+            <div class="contact-detail-item">
+
+              <i class="fa-solid fa-globe"></i>
+
+              <div>
+                <strong>Service Availability</strong>
+                <p>India & International</p>
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
-        <form id="contact-form" class="glass-card contact-form" novalidate>
+
+        <!-- CONTACT FORM -->
+        <form
+          id="contact-form"
+          class="glass-card contact-form"
+          novalidate>
+
+
+          <!-- NAME AND EMAIL -->
           <div class="form-row">
+
             <div class="form-group">
-              <label for="c-name">Full Name *</label>
-              <input type="text" id="c-name" name="name" placeholder="Your Name" required />
+
+              <label for="c-name">
+                Full Name *
+              </label>
+
+              <input
+                type="text"
+                id="c-name"
+                name="name"
+                placeholder="Your Name"
+                autocomplete="name"
+                maxlength="100"
+                required />
+
             </div>
+
+
             <div class="form-group">
-              <label for="c-email">Email Address *</label>
-              <input type="email" id="c-email" name="email" placeholder="you@company.com" required />
+
+              <label for="c-email">
+                Email Address *
+              </label>
+
+              <input
+                type="email"
+                id="c-email"
+                name="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+                maxlength="254"
+                required />
+
             </div>
+
           </div>
+
+
+          <!-- SERVICE AND BUDGET -->
           <div class="form-row">
+
+
             <div class="form-group">
-              <label for="c-service">Service Needed *</label>
-              <select id="c-service" name="service" required>
-                <option value="">Select a service...</option>
+
+              <label for="c-service">
+                Service Needed *
+              </label>
+
+              <select
+                id="c-service"
+                name="service"
+                required>
+
+                <option value="">
+                  Select a service...
+                </option>
+
                 <option>Website Development</option>
+
                 <option>Web Application Development</option>
+
                 <option>Mobile Application UI Development</option>
+
                 <option>Custom Software Development</option>
+
                 <option>E-commerce Development</option>
+
                 <option>Business Automation</option>
+
                 <option>AI-Powered Solutions</option>
+
                 <option>UI/UX Design</option>
+
                 <option>SEO &amp; Digital Marketing</option>
+
                 <option>Website Maintenance</option>
+
                 <option>Domain &amp; Hosting Solutions</option>
+
                 <option>Database Management</option>
+
               </select>
+
             </div>
+
+
             <div class="form-group">
-              <label for="c-budget">Estimated Budget</label>
-              <select id="c-budget" name="budget">
-                <option value="Flexible / Discuss">Flexible / Let's Discuss</option>
+
+              <label for="c-budget">
+                Estimated Budget
+              </label>
+
+              <select
+                id="c-budget"
+                name="budget">
+
+                <option value="Flexible / Discuss">
+                  Flexible / Let's Discuss
+                </option>
+
                 <option>Starter Scope</option>
+
                 <option>Professional Scope</option>
+
                 <option>Enterprise / Custom Scope</option>
+
               </select>
+
             </div>
+
           </div>
+
+
+          <!-- PROJECT DETAILS -->
           <div class="form-group">
-            <label for="c-message">Project Details *</label>
-            <textarea id="c-message" name="message" rows="5" placeholder="Share your goals, pages, features, and preferred timeline..." required></textarea>
+
+            <label for="c-message">
+              Project Details *
+            </label>
+
+            <textarea
+              id="c-message"
+              name="message"
+              rows="5"
+              maxlength="5000"
+              placeholder="Share your goals, pages, features, and preferred timeline..."
+              required></textarea>
+
           </div>
+
+
+          <!-- FORM BUTTONS -->
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
-            <button type="button" id="email-draft-btn" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Generate Email Draft</button>
+
+
+            <!-- WHATSAPP SUBMIT -->
+            <button
+              type="submit"
+              class="btn btn-primary">
+
+              <i class="fa-brands fa-whatsapp"></i>
+              Send via WhatsApp
+
+            </button>
+
+
+            <!-- EMAIL DRAFT -->
+            <button
+              type="button"
+              id="email-draft-btn"
+              class="btn btn-outline">
+
+              <i class="fa-solid fa-envelope"></i>
+              Generate Email Draft
+
+            </button>
+
           </div>
-          <div id="form-status" role="alert" aria-live="polite"></div>
+
+
+          <!-- FORM STATUS -->
+          <div
+            id="form-status"
+            role="status"
+            aria-live="polite">
+          </div>
+
         </form>
+
       </div>
+
     </section>
 
+
+
+    <!-- SERVICE COVERAGE MAP -->
     <section class="section section-alt">
+
       <div class="container">
+
         <div class="section-header text-center">
-          <span class="section-label">Service Coverage</span>
-          <h2>Remote Coverage Map</h2>
-          <p>Markers represent remote service coverage areas, not physical branch offices.</p>
+
+          <span class="section-label">
+            Service Coverage
+          </span>
+
+          <h2>
+            Remote Coverage Map
+          </h2>
+
+          <p>
+            Markers represent remote service coverage areas,
+            not physical branch offices.
+          </p>
+
         </div>
+
+
+        <!-- INTERACTIVE WORLD MAP -->
         <div class="map-wrapper glass-card">
-          <div id="world-map" aria-label="Interactive world map showing 36CODEHUB service coverage"></div>
+
+          <div
+            id="world-map"
+            aria-label="Interactive world map showing 36CODEHUB service coverage">
+          </div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
+
+
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer-bottom" style="border:none;padding-top:0;"><p>&copy; <span id="year">2026</span> 36CODEHUB. All rights reserved.</p></div>
+
+    <div class="container footer-bottom"
+      style="border:none;padding-top:0;">
+
+      <p>
+        &copy;
+        <span id="year">2026</span>
+        36CODEHUB. All rights reserved.
+      </p>
+
+    </div>
+
   </footer>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+
+
+
+  <!-- LEAFLET MAP JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer
+    crossorigin="">
+  </script>
+
+
+  <!-- MAP CONFIGURATION -->
   <script src="assets/js/map.js" defer></script>
+
+
+  <!-- CONTACT CONFIGURATION -->
   <script src="assets/js/contact.js" defer></script>
+
+
+  <!-- MAIN WEBSITE JS -->
   <script src="assets/js/main.js" defer></script>
+
+
 </body>
 </html>
