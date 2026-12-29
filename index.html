@@ -655,18 +655,68 @@
     </section>
 
     <!-- 13 & 14. Client Testimonials & Reviews (No fake testimonials) -->
-    <section class="section section-alt" id="testimonials">
-      <div class="container">
-        <div class="section-header text-center reveal-up">
-          <span class="section-label">Client Feedback &amp; Reviews</span>
-          <h2>Verified Feedback Coming Soon</h2>
-          <p>We publish only authentic, verified client testimonials. No fabricated reviews or guaranteed outcome claims.</p>
+    <!-- 13 & 14. Client Reviews (Honest & Interactive — Zero Fake Reviews) -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="section-header text-center reveal-up">
+      <span class="section-label">Client Reviews</span>
+      <h2>What Clients Say About 36CODEHUB</h2>
+      <p>We publish only genuine, verified feedback from real projects. Share your experience to be featured here.</p>
+    </div>
+
+    <div class="reviews-layout reveal-up">
+      <!-- Verified Reviews Container (Empty state until real reviews are added) -->
+      <div class="glass-card review-empty-state" id="reviews-list">
+        <i class="fa-regular fa-star"></i>
+        <h3>Verified Reviews Coming Soon</h3>
+        <p>We never display fabricated ratings or fake testimonials. As our client projects go live across Raipur, Chhattisgarh, and beyond, verified reviews will appear here.</p>
+        <div class="review-badges">
+          <span><i class="fa-solid fa-shield-check"></i> 100% Authentic Policy</span>
+          <span><i class="fa-solid fa-code"></i> Real Project Feedback</span>
         </div>
-        <div class="glass-card empty-feedback-card reveal-up">
-          <i class="fa-regular fa-comment-dots"></i>
-          <h3>Worked with 36CODEHUB?</h3>
-          <p>Share your honest project experience with us via email or WhatsApp to be featured here after verification.</p>
-          <a href="contact.html" class="btn btn-outline btn-sm">Submit Verified Feedback</a>
+      </div>
+
+      <!-- Submit a Verified Review Form -->
+      <form id="review-form" class="glass-card review-form" novalidate>
+        <h3>Leave a Review</h3>
+        <p class="form-disclaimer" style="margin-bottom: 1rem;">Worked with us? Submit your honest review via WhatsApp or email for verification.</p>
+
+        <div class="form-group">
+          <label for="r-name">Your Name *</label>
+          <input type="text" id="r-name" placeholder="e.g. Rajesh Verma" required />
+        </div>
+
+        <div class="form-group">
+          <label for="r-business">Business / City (Optional)</label>
+          <input type="text" id="r-business" placeholder="e.g. Raipur, Chhattisgarh" />
+        </div>
+
+        <div class="form-group">
+          <label>Your Rating *</label>
+          <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Select star rating">
+            <button type="button" data-star="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+            <button type="button" data-star="5" aria-label="5 stars" class="active"><i class="fa-solid fa-star"></i></button>
+          </div>
+          <input type="hidden" id="r-rating" value="5" />
+        </div>
+
+        <div class="form-group">
+          <label for="r-text">Your Feedback *</label>
+          <textarea id="r-text" rows="3" placeholder="Tell us about your project experience..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-brands fa-whatsapp"></i> Send Review for Verification
+        </button>
+        <div id="review-status" role="alert" aria-live="polite" style="margin-top: 0.75rem; font-size: 0.88rem;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
         </div>
       </div>
     </section>
@@ -937,8 +987,7 @@
         <i class="fa-solid fa-phone"></i> Call Us
     </a>
 </div>
-          <p class="form-disclaimer"><i class="fa-solid fa-circle-info"></i> Static hosting note: Form submissions are not stored in a database on this static site. Use the generated WhatsApp or email draft to send your inquiry directly.</p>
-        </div>
+  
 
         <form id="contact-form" class="glass-card contact-form reveal-right" novalidate>
           <div class="form-row">
