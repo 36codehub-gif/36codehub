@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay Now | 36CODEHUB — Secure UPI &amp; Bank Transfer</title>
+  <meta name="description" content="Pay invoices and project advances securely to 36CODEHUB via UPI, QR code, or bank transfer." />
+  <link rel="canonical" href="https://www.36codehub.com/pay.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="careers.html">Careers</a>
+        <a href="pay.html" class="active">Pay Now</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main style="padding-top: 6rem;">
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">Direct Payment</span>
+          <h1>Pay 36CODEHUB Online</h1>
+          <p>Use UPI, QR code, or bank transfer for project advances, renewals, and invoices—zero extra gateway fees.</p>
+        </div>
+
+        <div class="pay-grid">
+          <div class="glass-card text-center">
+            <h3><i class="fa-solid fa-qrcode" style="color:var(--accent);"></i> Scan &amp; Pay via UPI</h3>
+            <div class="qr-placeholder">
+              <!-- Replace with <img src="assets/images/upi-qr.webp" alt="36CODEHUB UPI QR" /> -->
+              <div>
+                <i class="fa-solid fa-qrcode" style="font-size:2.4rem;color:var(--accent);margin-bottom:0.5rem;"></i>
+                <p>Add your UPI QR image at:<br /><code>assets/images/upi-qr.webp</code></p>
+              </div>
+            </div>
+            <div class="upi-box">
+              <span id="upi-id-text">36codehub@upi</span>
+              <button type="button" class="btn btn-sm btn-primary" id="copy-upi-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-muted);">Supports PhonePe, Google Pay, Paytm &amp; BHIM UPI.</p>
+          </div>
+
+          <div class="glass-card">
+            <h3><i class="fa-solid fa-building-columns" style="color:var(--accent);"></i> Bank Transfer (NEFT / IMPS)</h3>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin:0.5rem 0 1.2rem;">Replace these configurable placeholders with your verified business account details:</p>
+            <div style="display:grid;gap:0.6rem;font-size:0.92rem;">
+              <div><strong>Account Name:</strong> 36CODEHUB</div>
+              <div><strong>Bank Name:</strong> [Your Bank Name]</div>
+              <div><strong>Account Number:</strong> [Your Account Number]</div>
+              <div><strong>IFSC Code:</strong> [Your IFSC Code]</div>
+              <div><strong>Branch:</strong> Raipur, Chhattisgarh</div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:1.5rem 0;" />
+            <h4 style="margin-bottom:0.5rem;">Confirm Your Payment</h4>
+            <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:1rem;">After paying, share your transaction ID / screenshot on WhatsApp so we can issue your receipt immediately.</p>
+            <a id="pay-confirm-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              <i class="fa-brands fa-whatsapp"></i> Send Payment Screenshot on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-bottom" style="border:none;padding-top:0;"><p>&copy; <span id="year">2026</span> 36CODEHUB. All rights reserved.</p></div></footer>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    document.getElementById("copy-upi-btn").addEventListener("click", () => {
+      const txt = document.getElementById("upi-id-text").textContent.trim();
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById("copy-upi-btn");
+        b.textContent = "Copied!";
+        setTimeout(() => b.innerHTML = '<i class="fa-regular fa-copy"></i> Copy', 1800);
+      });
+    });
+    const num = (typeof CONFIG !== "undefined" && CONFIG.whatsappNumber) ? CONFIG.whatsappNumber : "910000000000";
+    document.getElementById("pay-confirm-wa").href = `https://wa.me/${num}?text=${encodeURIComponent("Hello 36CODEHUB, I have completed a payment. Sharing screenshot/UTR ID shortly.")}`;
+  </script>
+</body>
+</html>
