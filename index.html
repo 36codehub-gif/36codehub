@@ -692,12 +692,33 @@
         </div>
       </div>
     </section>
+<!-- 16. Team / Founder Profile (Swipeable Carousel with Photo Support) -->
+<section class="section section-alt" id="founder">
+  <div class="container">
+    <div class="section-header text-center reveal-up">
+      <span class="section-label">Leadership &amp; Team</span>
+      <h2>Meet the People Behind 36CODEHUB</h2>
+      <p>Swipe or use arrows to explore our founder and core team profiles.</p>
+    </div>
 
-    <!-- 16. Team / Founder Profile -->
-    <section class="section section-alt" id="founder">
-      <div class="container">
-        <div class="founder-card glass-card reveal-up">
-          <div class="founder-avatar"><i class="fa-solid fa-user-tie"></i></div>
+    <div class="team-slider-wrapper reveal-up">
+      <button class="team-nav-btn team-prev" id="team-prev" aria-label="Previous team member">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="team-slider" id="team-slider" tabindex="0" aria-label="Team member profiles slider">
+        <!-- Slide 1: Founder (Real Profile) -->
+        <article class="founder-card glass-card team-slide">
+          <div class="founder-avatar">
+            <!-- Apni real photo ko assets/images/founder-nilkanth.webp par save karein -->
+            <img
+              src="assets/images/founder-nilkanth.webp"
+              alt="Nilkanth Patel - Founder & Full-Stack Web Developer, 36CODEHUB"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display:none;"><i class="fa-solid fa-user-tie"></i></span>
+          </div>
           <div class="founder-info">
             <span class="section-label">Founder Profile</span>
             <h2>Nilkanth Patel</h2>
@@ -709,6 +730,73 @@
               <a href="https://github.com/Nilkanthpatelweb" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
               <a href="https://www.linkedin.com/in/nilkanth-patel-software" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
               <a href="mailto:36codehub@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2: Editable Team Member Slot -->
+        <article class="founder-card glass-card team-slide">
+          <div class="founder-avatar">
+            <img
+              src="assets/images/team-member-2.webp"
+              alt="UI/UX Designer - 36CODEHUB"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display:none;"><i class="fa-solid fa-pen-ruler"></i></span>
+          </div>
+          <div class="founder-info">
+            <span class="section-label">Design Team</span>
+            <h2>Team Member Name</h2>
+            <p class="founder-role">UI/UX Designer &amp; Frontend Specialist</p>
+            <p>
+              Replace this card with your UI/UX designer's name, photo (`assets/images/team-member-2.webp`), bio, and social links. Focused on clean dark-tech interfaces, wireframes, and mobile-first usability.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="mailto:36codehub@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3: Editable Team Member Slot -->
+        <article class="founder-card glass-card team-slide">
+          <div class="founder-avatar">
+            <img
+              src="assets/images/team-member-3.webp"
+              alt="Backend & Automation Developer - 36CODEHUB"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display:none;"><i class="fa-solid fa-code"></i></span>
+          </div>
+          <div class="founder-info">
+            <span class="section-label">Engineering Team</span>
+            <h2>Team Member Name</h2>
+            <p class="founder-role">Backend, Database &amp; SEO Specialist</p>
+            <p>
+              Replace this card with your developer's photo (`assets/images/team-member-3.webp`), bio, and contact links. Supports APIs, database workflows, performance optimization, and regional SEO.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a href="mailto:36codehub@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button class="team-nav-btn team-next" id="team-next" aria-label="Next team member">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="team-dots" id="team-dots" role="tablist" aria-label="Select team member slide"></div>
+  </div>
+</section>
+
+    
+    
             </div>
           </div>
         </div>
