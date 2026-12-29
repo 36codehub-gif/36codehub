@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get a Quote | 36CODEHUB — Project Inquiry</title>
+  <meta name="description" content="Request a configurable project quote from 36CODEHUB for your website, web app, software, or automation needs." />
+  <link rel="canonical" href="https://www.36codehub.com/quote.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand"><span class="brand-mark">36</span><span class="brand-text">CODEHUB</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="quote.html" class="btn btn-primary btn-sm nav-cta active">Get Quote</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main style="padding-top: 6rem;">
+    <section class="section">
+      <div class="container container-narrow">
+        <div class="section-header text-center">
+          <span class="section-label">Project Estimator &amp; Quote</span>
+          <h1>Request a Custom Quote</h1>
+          <p>Select your service and scope to generate an instant WhatsApp or email inquiry draft.</p>
+        </div>
+
+        <form id="contact-form" class="glass-card contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" name="name" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address *</label>
+              <input type="email" id="c-email" name="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-service">Service Needed *</label>
+              <select id="c-service" name="service" required>
+                <option value="">Select a service...</option>
+                <option>Website Development</option>
+                <option>Web Application Development</option>
+                <option>Mobile Application UI Development</option>
+                <option>Custom Software Development</option>
+                <option>E-commerce Development</option>
+                <option>Business Automation</option>
+                <option>AI-Powered Solutions</option>
+                <option>UI/UX Design</option>
+                <option>SEO &amp; Digital Marketing</option>
+                <option>Website Maintenance</option>
+                <option>Domain &amp; Hosting Solutions</option>
+                <option>Database Management</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-budget">Package / Budget</label>
+              <select id="c-budget" name="budget">
+                <option value="Flexible / Discuss">Flexible / Let's Discuss</option>
+                <option value="Starter">Starter Scope</option>
+                <option value="Professional">Professional Scope</option>
+                <option value="Enterprise">Enterprise / Custom Scope</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Project Requirements *</label>
+            <textarea id="c-message" name="message" rows="5" placeholder="Pages needed, features, integrations, or reference links..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Send Quote via WhatsApp</button>
+            <button type="button" id="email-draft-btn" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Generate Email Draft</button>
+          </div>
+          <p class="form-disclaimer" style="margin-top: 1rem;"><i class="fa-solid fa-circle-info"></i> Static site note: No quote data is saved to a database until you send the generated WhatsApp or email message.</p>
+          <div id="form-status" role="alert" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border:none;padding-top:0;"><p>&copy; <span id="year">2026</span> 36CODEHUB. All rights reserved.</p></div>
+  </footer>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script>
+    // Pre-select plan or service from URL query params
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const plan = params.get("plan");
+      const service = params.get("service");
+      if (plan) {
+        const b = document.getElementById("c-budget");
+        if (b) {
+          Array.from(b.options).forEach((o) => {
+            if (o.value.toLowerCase() === plan.toLowerCase()) b.value = o.value;
+          });
+        }
+      }
+      if (service) {
+        const s = document.getElementById("c-service");
+        if (s) {
+          Array.from(s.options).forEach((o) => {
+            if (o.text.toLowerCase().includes(service.toLowerCase())) s.value = o.value;
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
