@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: 36codehub-rb1h.vercel.app/sitemap.xml
+Sitemap: 36codehub.vercel.app/sitemap.xml
